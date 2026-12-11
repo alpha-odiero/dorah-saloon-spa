@@ -29,6 +29,8 @@ import {
   GOOGLE_RATING,
   HERO_IMAGE,
   HERO_IMAGE_ALT,
+  HERO_IMAGES,
+  HERO_SLIDE_INTERVAL,
   HOURS,
   HOURS_NOTE,
   PAGE_META,
@@ -41,6 +43,7 @@ import {
   whatsappUrl,
 } from './data.js';
 import sImage from './assets/s.jpg';
+import manicureImage from './assets/manicure.jpg';
 
 const ROUTES = ['/', '/about', '/services', '/gallery', '/reviews', '/contact'];
 const SITE_URL = (import.meta.env.VITE_SITE_URL || '').replace(/\/+$/, '');
@@ -222,6 +225,14 @@ function TrustStrip() {
 }
 
 function Hero({ navigate }) {
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    if (HERO_IMAGES.length < 2) return undefined;
+    const id = setInterval(() => setSlide((current) => (current + 1) % HERO_IMAGES.length), HERO_SLIDE_INTERVAL);
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <section className="hero section-wrap">
       <div className="hero-copy" data-reveal>
@@ -236,10 +247,19 @@ function Hero({ navigate }) {
       </div>
       <div className="hero-visual" data-reveal>
         <div className="hero-image-wrap">
-          <img src={HERO_IMAGE} alt={HERO_IMAGE_ALT} fetchPriority="high" />
+          {HERO_IMAGES.map((src, index) => (
+            <img
+              key={src}
+              src={src}
+              alt={HERO_IMAGE_ALT}
+              fetchPriority={index === 0 ? 'high' : 'low'}
+              className={`hero-slide${index === slide ? ' is-active' : ''}`}
+              aria-hidden={index === slide ? undefined : 'true'}
+            />
+          ))}
           <div className="image-caption"><span>Beauty inspiration</span><span>Dorahs Salon &amp; Spa</span></div>
         </div>
-        <span className="hero-image-index">01 <span>/</span> NAKURU</span>
+        <span className="hero-image-index">{String(slide + 1).padStart(2, '0')} <span>/</span> NAKURU</span>
       </div>
     </section>
   );
@@ -288,6 +308,7 @@ function ServicePreview({ navigate }) {
 function WhyChoose({ navigate }) {
   return (
     <section className="philosophy-section">
+      <div className="philosophy-bg" style={{ backgroundImage: `url(${manicureImage})` }} aria-hidden="true" />
       <div className="philosophy-copy" data-reveal>
         <Eyebrow light>Why choose us</Eyebrow>
         <h2>A welcoming<br /><em>beauty destination.</em></h2>

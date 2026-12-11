@@ -14,6 +14,9 @@ import hero2Image from './assets/hero 2.jpg';
 import mwongezoImage from './assets/mwongezo.jpg';
 import crolledImage from './assets/crolled.jpg';
 import sImage from './assets/s.jpg';
+import pic2Image from './assets/pic 2.jpg';
+import pic3Image from './assets/pic3.jpg';
+import pic4Image from './assets/pic4.jpg';
 
 export const BUSINESS = {
   name: 'Dorahs Salon & Spa',
@@ -46,6 +49,8 @@ export const SOCIALS = [
 
 export const HERO_IMAGE = '/images/braids.jpg';
 export const HERO_IMAGE_ALT = 'Braided hairstyle styled in the salon';
+export const HERO_IMAGES = [pic2Image, pic3Image, pic4Image];
+export const HERO_SLIDE_INTERVAL = 5000;
 
 // Provisional directory-reported hours. Confirm with the owner before launch.
 export const HOURS = [
